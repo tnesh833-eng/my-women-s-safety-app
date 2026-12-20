@@ -1,0 +1,10 @@
+Verified:
+- JavaScript syntax, web manifest JSON, HTML element references and local assets.
+- Node-based simulated DOM tests: contact addition and storage, contact clearing, mock geolocation, SOS draft link construction, location clearing, journey reminder and check-in.
+
+Not verified:
+- Real mobile browser, device dialer/SMS, actual GPS, audible alarm, offline service worker or installation.
+- Automated browser test could not start because the local Chromium executable was missing.
+- No real emergency calls or messages were sent. No production deployment was performed.
+
+A real-device test is required before releasing for public safety use.
