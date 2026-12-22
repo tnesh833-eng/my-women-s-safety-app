@@ -81,3 +81,48 @@ $('check-in').addEventListener('click',()=>finishJourney('Checked in locally. No
 $('cancel-journey').addEventListener('click',()=>finishJourney('Reminder cancelled.'));
 setInterval(updateTimer,500);document.addEventListener('visibilitychange',updateTimer);
 if('serviceWorker'in navigator&&window.isSecureContext){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setStatus('offline-status','Offline app shell installed. External maps, messages and calls still depend on your device and connectivity.')).catch(()=>setStatus('offline-status','Offline installation unavailable.'))}
+
+
+// AI Safety Assistant (Gemini via server-side /api/gemini)
+function appendChatMessage(type, label, text){
+  const chat=$('assistantChat'); if(!chat) return;
+  const wrap=document.createElement('div'); wrap.className='chat-message chat-message-'+type;
+  const labelEl=document.createElement('div'); labelEl.className='chat-label'; labelEl.textContent=label;
+  const bubble=document.createElement('div'); bubble.className='chat-bubble'; bubble.textContent=text;
+  wrap.append(labelEl,bubble); chat.appendChild(wrap); chat.scrollTop=chat.scrollHeight;
+}
+async function handleAssistantSubmit(event){
+  event.preventDefault();
+  const input=$('assistantInput'); const status=$('assistantStatus'); const sendBtn=$('assistantSendBtn');
+  const message=(input.value||'').trim();
+  if(!message){ status.className='status-line assistant-status is-error'; status.textContent='Please enter a message before sending.'; return; }
+  appendChatMessage('user','You',message);
+  input.value=''; input.focus();
+  sendBtn.disabled=true; sendBtn.textContent='Sending...';
+  status.className='status-line assistant-status is-loading'; status.textContent='Getting a response from the safety assistant...';
+  try{
+    const response=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+    let data=null; try{ data=await response.json(); }catch{ data=null; }
+    if(!response.ok){
+      const errMsg=(data && (data.error||data.message)) ? (data.error||data.message) : ('The assistant could not respond (HTTP '+response.status+'). Please try again.');
+      appendChatMessage('error','Assistant error',errMsg);
+      status.className='status-line assistant-status is-error'; status.textContent=errMsg; return;
+    }
+    const reply=data && typeof data.reply==='string' ? data.reply.trim() : '';
+    if(!reply){
+      const emptyMsg='The assistant returned an empty response. Please try again.';
+      appendChatMessage('error','Assistant error',emptyMsg);
+      status.className='status-line assistant-status is-error'; status.textContent=emptyMsg; return;
+    }
+    appendChatMessage('assistant','EmpowerHer Assistant',reply);
+    status.className='status-line assistant-status is-ready'; status.textContent='Response received.';
+  }catch(err){
+    const netMsg='Could not reach the AI assistant. The server endpoint (/api/gemini) must be available (for example on Vercel). Please try again.';
+    appendChatMessage('error','Assistant error',netMsg);
+    status.className='status-line assistant-status is-error'; status.textContent=netMsg;
+  }finally{
+    sendBtn.disabled=false; sendBtn.textContent='Send';
+  }
+}
+const assistantForm=$('assistantForm');
+if(assistantForm) assistantForm.addEventListener('submit',handleAssistantSubmit);
