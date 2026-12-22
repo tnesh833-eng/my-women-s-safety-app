@@ -1,34 +1,79 @@
-# EmpowerHer 2.0 — safety tools prototype
+# EmpowerHer — Women's Safety Tools
 
-This replacement for the publicly inspected HTML/CSS/JavaScript app removes simulated authentication and fabricated proximity data. No backend or API keys are required.
+EmpowerHer is a static women's safety web app prototype for India. It provides quick access to emergency numbers, location sharing, trusted contacts, a local journey check-in reminder, and an optional AI safety assistant.
 
-## Run locally (Windows)
-Open CMD inside this folder:
-```cmd
+## Features
+
+- **Emergency actions:** Quick-call links for 112 (India emergency) and 181 (women's helpline). Calls open the device dialer — the website does not place calls.
+- **Local safety alarm:** Plays a sound on the user's device only (no notifications are sent).
+- **Location sharing:** Captures a one-time location snapshot (with permission) and creates a Google Maps link the user can copy/share manually.
+- **Trusted contacts:** Saved locally in the browser (optional `localStorage`) for fast call/SOS message drafts.
+- **Journey check-in reminder:** Local timer reminder while the page remains open (no background tracking/alerts).
+- **AI safety assistant:** Chat UI backed by a Vercel server-side API route (`/api/gemini`) that calls Gemini. The API key is never exposed to the browser.
+- **Verified resources:** Links to official support resources.
+
+## Important limitations
+
+- This is **not** an emergency dispatch service and does not monitor users.
+- No automatic calling, messaging, or alert delivery.
+- Location is a snapshot, not live tracking.
+- Journey reminder works only while the page is open.
+- Trusted contacts stored in browser storage are not encrypted or synced.
+- The AI assistant is informational only and may be wrong; it is not a substitute for police, lawyers, or medical professionals.
+
+## Gemini AI (Vercel server-side)
+
+The assistant uses a server-side Vercel function at `api/gemini.js`.
+
+Set these **Vercel Project Environment Variables** (server-side):
+
+- `GEMINI_API_KEY` — your Gemini API key (secret)
+- `GEMINI_MODEL` — optional; defaults to `gemini-3.5-flash-lite`
+
+Recommended default model: `gemini-3.5-flash-lite` (configured as the default in code). You can override with any compatible Gemini model available to your key.
+
+**Security:** Never put the API key in frontend code, GitHub, logs, or chat.
+
+## Run locally (static UI)
+
+The static UI can be served locally, but the `/api/gemini` endpoint requires a Vercel-compatible server/runtime.
+
+```bash
 python -m http.server 8000
 ```
-Open http://localhost:8000. Location and service workers require HTTPS or localhost. On Vercel select Other as framework; deploy this folder as the static site root, without a build command.
 
-## Apply to existing GitHub repository
-Create a backup branch first. Extract this ZIP and copy its files into the existing project root, replacing index.html, styles.css, script.js, app.js and README.md. Existing safety.png and archive can remain. Review the diff, then commit and push using your authorized account. This package does not include your existing Git history or original image assets.
+Open `http://localhost:8000`.
 
-## Features and limitations
-- India 112 and 181 dial links, trusted-contact call and SMS drafts. No automatic calling or messaging, dispatch integration, or delivery guarantees.
-- Geolocation requests only after a click; explicit map/copy/share actions. Location is a snapshot, not live tracking.
-- Local siren, with device-dependent sound.
-- Trusted contacts optionally stored in browser localStorage, not encrypted or synced.
-- Journey reminder while page remains open; no background tracking or guaranteed notifications.
-- Official support links and external map search, not verified live nearest-station data.
-- Offline shell, not offline maps or guaranteed communications. Install support varies by browser.
-- Feedback link to GitHub issues; never submit private information there.
-- No server authentication, admin dashboard, remote alert service, or backend database. To build those, add a properly secured backend and tested infrastructure. Never market this as a reliable emergency response system.
+For local API testing with Vercel:
+
+```bash
+vercel dev
+```
+
+## Deploy (Vercel)
+
+- Framework preset: **Other**
+- Root directory: repository root
+- Build command: none
+- Output directory: none (static)
+
+The `api/` folder is deployed as Vercel serverless functions.
+
+## Image asset note
+
+The hero/support image file is `safety.png` (referenced by `index.html`, `sw.js`, and social meta tags). Keep this filename consistent to avoid broken image references.
+
+## Test safely
+
+- Use simulated locations and dummy contacts.
+- Do **not** dial real emergency services to test.
+- Test location permission denied/timeout, mobile layout, offline shell, and assistant error/loading states.
+- Verify the live deployment after setting Vercel environment variables.
 
 ## Official references
+
 - https://112.gov.in/
-- https://www.mha.gov.in/emergency-response-support-system-erss/
+- https://www.mha.gov.in/en/women-safety-division
 - https://www.wcd.gov.in/offerings/women--helpline--scheme
 - https://cybercrime.gov.in/
 - https://nalsa.gov.in/
-
-## Test safely
-Use simulated locations and dummy contacts. Do not dial real emergency services to test the application. Test permissions denied, location timeout, offline shell, mobile SMS composer, accessibility, and device alarm volume. Confirm actual device behavior before public release.

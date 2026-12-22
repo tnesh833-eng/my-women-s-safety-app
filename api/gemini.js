@@ -2,6 +2,7 @@
 // Secrets are read from server-side environment variables only.
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const REQUEST_TIMEOUT_MS = 25000;
 
 function json(res, status, body) {
   res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -9,8 +10,16 @@ function json(res, status, body) {
 }
 
 module.exports = async function handler(req, res) {
+  // Basic CORS safety (same-origin is the normal case)
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'POST, OPTIONS');
     return json(res, 405, { error: 'Method not allowed. Use POST.' });
   }
 
@@ -41,11 +50,11 @@ module.exports = async function handler(req, res) {
   }
 
   const systemPrompt = [
-    'You are EmpowerHer Safety Assistant, a supportive AI helper on a women\'s safety, legal rights, and emergency portal.',
+    "You are EmpowerHer Safety Assistant, a supportive AI helper on a women's safety, legal rights, and emergency portal.",
     'Provide clear, practical, and calm guidance on personal safety, legal rights, workplace harassment, domestic violence resources, and emergency preparedness.',
-    'If someone may be in immediate danger, tell them to contact local emergency services right now (e.g., 112/911 or their local emergency number).',
+    'If someone may be in immediate danger, tell them to contact local emergency services right now (in India: 112, or the local emergency number).',
     'Do not claim to be a substitute for police, lawyers, or medical professionals.',
-    'Keep answers concise, respectful, and actionable.'
+    'Keep answers concise, respectful, and actionable. Use plain language.'
   ].join(' ');
 
   const payload = {
@@ -65,6 +74,8 @@ module.exports = async function handler(req, res) {
   };
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
     const apiResponse = await fetch(url, {
@@ -73,7 +84,8 @@ module.exports = async function handler(req, res) {
         'Content-Type': 'application/json',
         'x-goog-api-key': apiKey
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
 
     const data = await apiResponse.json().catch(() => null);
@@ -83,11 +95,10 @@ module.exports = async function handler(req, res) {
         ? data.error.message
         : `Gemini API request failed (HTTP ${apiResponse.status}).`;
 
-      // Surface a safe, helpful message without exposing secrets.
       const notFound = apiResponse.status === 404 || /not found|not supported/i.test(apiMessage);
       if (notFound) {
         return json(res, 502, {
-          error: `The configured Gemini model "${model}" is not available for this API key or API version. Please set GEMINI_MODEL to an available model.`,
+          error: `The configured Gemini model "${model}" is not available for this API key or API version. Set GEMINI_MODEL to an available model (for example: gemini-3.5-flash-lite).`,
           detail: apiMessage
         });
       }
@@ -95,6 +106,13 @@ module.exports = async function handler(req, res) {
       if (apiResponse.status === 401 || apiResponse.status === 403) {
         return json(res, 502, {
           error: 'The Gemini API key was rejected. Please check the GEMINI_API_KEY configured on the server.',
+          detail: apiMessage
+        });
+      }
+
+      if (apiResponse.status === 429) {
+        return json(res, 502, {
+          error: 'The AI service is rate-limited right now. Please try again in a moment.',
           detail: apiMessage
         });
       }
@@ -123,8 +141,13 @@ module.exports = async function handler(req, res) {
 
     return json(res, 200, { reply: text, model });
   } catch (err) {
+    const isTimeout = err && err.name === 'AbortError';
     return json(res, 502, {
-      error: 'Could not reach the AI service. Please check your connection and try again.'
+      error: isTimeout
+        ? 'The AI service took too long to respond. Please try again.'
+        : 'Could not reach the AI service. Please check the server connection and try again.'
     });
+  } finally {
+    clearTimeout(timeout);
   }
 };

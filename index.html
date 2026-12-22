@@ -1,27 +1,486 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4e2459"><meta name="description" content="Emergency contacts, location sharing and personal safety tools for India.">
-<title>EmpowerHer | Safety tools</title>
-<link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
-<script src="./script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b2467">
+  <meta name="description" content="EmpowerHer — women's safety tools for India. Quick access to emergency numbers, location sharing, trusted contacts, and practical safety guidance.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="EmpowerHer | Women's Safety Tools">
+  <meta property="og:description" content="Fast access to emergency help, location sharing, trusted contacts, and safety guidance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/safety.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>EmpowerHer | Women's Safety Tools</title>
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#emergency">Skip to emergency tools</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span class="mark" aria-hidden="true">✦</span> Empower<span>Her</span></a><nav aria-label="Main navigation"><a href="#contacts">Contacts</a><a href="#journey">Journey</a><a href="#assistant">Assistant</a><a href="#resources">Resources</a></nav></div></header>
-<main class="wrap">
-<section class="intro"><div><span class="eyebrow">PERSONAL SAFETY • INDIA</span><h1>Help, when you need it.</h1><p>Emergency essentials, trusted contacts and practical resources. No account required.</p></div><div class="status" id="network-status" role="status">Checking connection…</div></section>
-<section class="emergency card" id="emergency" aria-labelledby="emergency-heading"><div><span class="eyebrow">EMERGENCY ASSISTANCE</span><h2 id="emergency-heading">In immediate danger?</h2><p>Call India’s emergency number. This opens your phone dialer; the call is not placed by this website.</p><a class="call" href="tel:112"><span aria-hidden="true">☎</span> Call 112</a><a class="secondary light" href="tel:181">Women’s helpline 181</a></div><div class="alarm-box"><span class="alarm-symbol" aria-hidden="true">!</span><h3>Local safety alarm</h3><p>Plays a sound on this device. Does not notify anyone. Use only when safe.</p><button id="alarm" class="alarm-btn" type="button" aria-pressed="false">Start alarm</button><p class="small" id="alarm-status" role="status">Alarm off.</p></div></section>
-<div class="grid">
-<section class="card" id="location"><span class="eyebrow">LOCATION</span><h2>Share your location</h2><p>Allow location access to create a map link. Choose who receives it; nothing is sent automatically.</p><button id="locate" type="button" class="primary">Get current location</button><p class="status-line" id="location-status" role="status" aria-live="polite">Location not requested.</p><div id="location-actions" hidden><a id="map-link" class="secondary" target="_blank" rel="noopener noreferrer">Open on map</a><button id="share-location" type="button" class="secondary">Share link</button><button id="copy-location" type="button" class="secondary">Copy link</button><button id="clear-location" type="button" class="text-button">Clear location</button></div></section>
-<section class="card" id="nearby"><span class="eyebrow">NEARBY HELP</span><h2>Find assistance</h2><p>Open a map search for nearby services. Results are provided by the map service; verify hours and information before travelling.</p><a class="resource-row" href="https://www.google.com/maps/search/police+stations+near+me/" target="_blank" rel="noopener noreferrer">Police stations <span>↗</span></a><a class="resource-row" href="https://www.google.com/maps/search/hospitals+near+me/" target="_blank" rel="noopener noreferrer">Hospitals <span>↗</span></a><a class="resource-row" href="https://www.wcd.gov.in/" target="_blank" rel="noopener noreferrer">Women’s support services <span>↗</span></a></section>
-<section class="card" id="contacts"><span class="eyebrow">TRUSTED PEOPLE</span><h2>Emergency contacts</h2><p>Add someone you trust. Calls and SMS drafts open your device apps; you must send messages yourself.</p><form id="contact-form"><div class="fields"><label>Name<input id="contact-name" maxlength="60" required autocomplete="off" placeholder="Trusted person's name"></label><label>Phone<input id="contact-phone" type="tel" maxlength="24" required autocomplete="off" placeholder="+91 98765 43210"></label></div><button class="primary" type="submit">Add contact</button></form><label class="check"><input type="checkbox" id="remember"> Remember contacts on this device (avoid on shared devices)</label><p id="contact-status" class="status-line" role="status"></p><ul id="contact-list" class="contact-list"></ul><button id="clear-contacts" class="text-button" type="button">Clear contacts</button></section>
-<section class="card" id="journey"><span class="eyebrow">CHECK-IN</span><h2>Journey reminder</h2><p>A local reminder to check in. Keep this page open. It cannot reliably run in the background or send alerts automatically.</p><form id="journey-form"><label>Remind me in<select id="journey-minutes"><option value="5">5 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label><button class="primary" type="submit">Start reminder</button></form><div class="timer" id="timer" role="timer">—:—</div><p id="journey-status" role="status" class="status-line">No reminder set.</p><button class="secondary" id="check-in" type="button" disabled>I've checked in</button><button class="text-button" id="cancel-journey" type="button" disabled>Cancel</button></section>
-</div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<section class="card assistant" id="assistant" aria-labelledby="assistant-heading"><span class="eyebrow">AI SUPPORT</span><h2 id="assistant-heading">Safety assistant</h2><p>Ask about personal safety, legal rights, harassment, or emergency planning. This is informational support only - in immediate danger, call <a href="tel:112">112</a> (India) or your local emergency number.</p><div class="assistant-chat" id="assistantChat" aria-live="polite" aria-label="Assistant conversation"><div class="chat-message chat-message-assistant"><div class="chat-label">EmpowerHer Assistant</div><div class="chat-bubble">Hi - I can help with safety and legal-rights questions. How can I support you right now?</div></div></div><form class="assistant-form" id="assistantForm"><label class="sr-only" for="assistantInput">Your question</label><textarea id="assistantInput" class="assistant-input" rows="3" maxlength="2000" placeholder="Example: What should I do if I feel unsafe while commuting?" required></textarea><div class="assistant-actions"><span class="assistant-hint" id="assistantHint">Powered by Gemini via a secure server-side connection. Your API key is never exposed in the browser.</span><button type="submit" class="primary assistant-send-btn" id="assistantSendBtn">Send</button></div></form><p id="assistantStatus" class="status-line assistant-status" role="status" aria-live="polite"></p></section><section class="card resources" id="resources"><span class="eyebrow">VERIFIED STARTING POINTS</span><h2>Support and rights</h2><div class="resource-grid"><a class="resource-row" href="https://112.gov.in/" target="_blank" rel="noopener noreferrer"><span>112 India emergency services<small>Official emergency response portal</small></span>↗</a><a class="resource-row" href="https://www.wcd.gov.in/offerings/women--helpline--scheme" target="_blank" rel="noopener noreferrer"><span>Women’s helpline<small>Ministry of Women and Child Development</small></span>↗</a><a class="resource-row" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span>Report online harassment<small>National Cyber Crime Reporting Portal</small></span>↗</a><a class="resource-row" href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer"><span>Legal aid and support<small>National Legal Services Authority</small></span>↗</a></div></section>
-<section class="card privacy"><h2>Your privacy matters</h2><p>This version requires no ID, Aadhaar, password or account. Contacts remain in this browser if you opt in; location stays in memory until you share it or clear it. External map and support links have their own privacy policies.</p><p><strong>This is an independent safety-support prototype, not an emergency dispatch service.</strong> It does not monitor your safety or guarantee assistance. In immediate danger, call emergency services directly if safe to do so.</p><a href="https://github.com/tnesh833-eng/my-women-s-safety-app/issues" target="_blank" rel="noopener noreferrer">Provide technical feedback on GitHub</a><p class="small">Never post private reports, contact numbers or identifying incident details in public GitHub issues.</p><div id="offline-status" class="small" role="status"></div></section>
-</main><footer class="wrap">EmpowerHer · Safety tools prototype · Built for India</footer>
-</body></html>
+  <div class="top-notice" role="status" aria-live="polite">
+    <div class="wrap top-notice-inner">
+      <span class="top-notice-dot" aria-hidden="true"></span>
+      <p><strong>In immediate danger?</strong> Call your local emergency number now. In India, dial <a href="tel:112" class="top-notice-link">112</a>.</p>
+      <span class="network-badge" id="network-status">Checking connection…</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="EmpowerHer home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M9.25 12.25l1.8 1.8 3.7-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Empower<span class="brand-accent">Her</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="#emergency">Emergency</a>
+        <a href="#contacts">Trusted contacts</a>
+        <a href="#journey">Check-in</a>
+        <a href="#assistant">AI assistant</a>
+        <a href="#resources">Resources</a>
+        <a class="nav-cta" href="tel:112"><span aria-hidden="true">☎</span> Call 112</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Personal safety support • India</p>
+          <h1 id="hero-heading">You deserve to feel <span class="hero-highlight">safe</span> and supported.</h1>
+          <p class="hero-lead">EmpowerHer brings essential safety tools together in one calm, easy-to-use place — emergency numbers, location sharing, trusted contacts, and practical guidance when you need it most.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-emergency btn-lg" href="tel:112">
+              <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2.03z" stroke="currentColor" stroke-width="1.8"/></svg>
+              Call 112 now
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#location">
+              <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 22s7-5.4 7-11.2A7 7 0 005 10.8C5 16.6 12 22 12 22z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+              Share my location
+            </a>
+          </div>
+
+          <div class="hero-trust" aria-label="Key assurances">
+            <span class="trust-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No account needed</span>
+            <span class="trust-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>You control what is shared</span>
+            <span class="trust-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Works on mobile &amp; desktop</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img src="./safety.png" alt="Illustration representing women's safety and support" class="hero-image" width="819" height="819" loading="eager" decoding="async">
+            <div class="hero-image-overlay" aria-hidden="true"></div>
+            <div class="hero-float-card hero-float-card-top">
+              <span class="float-icon float-icon-safe" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.7"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <strong>Help is one tap away</strong>
+                <span>Emergency numbers &amp; trusted contacts</span>
+              </div>
+            </div>
+            <div class="hero-float-card hero-float-card-bottom">
+              <span class="float-icon float-icon-info" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <strong>Private by design</strong>
+                <span>No tracking, no account required</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions" aria-label="Quick safety actions">
+      <div class="wrap">
+        <div class="quick-actions-grid">
+          <a class="quick-action quick-action-emergency" href="tel:112">
+            <span class="quick-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2.03z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="quick-action-text"><strong>Call 112</strong><small>Emergency services</small></span>
+          </a>
+          <a class="quick-action" href="#location">
+            <span class="quick-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 22s7-5.4 7-11.2A7 7 0 005 10.8C5 16.6 12 22 12 22z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="quick-action-text"><strong>Share location</strong><small>Send your map link</small></span>
+          </a>
+          <a class="quick-action" href="#contacts">
+            <span class="quick-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="quick-action-text"><strong>Trusted contacts</strong><small>Call or message fast</small></span>
+          </a>
+          <a class="quick-action" href="#assistant">
+            <span class="quick-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="quick-action-text"><strong>Safety assistant</strong><small>Get guidance</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="emergency" aria-labelledby="emergency-heading">
+      <div class="wrap">
+        <div class="emergency-banner">
+          <div class="emergency-main">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line" aria-hidden="true"></span>Emergency assistance</p>
+            <h2 id="emergency-heading">Need help right now?</h2>
+            <p class="emergency-lead">If you are in danger or feel unsafe, contact emergency services immediately. This website helps you reach them faster — it does <strong>not</strong> place calls or send messages for you.</p>
+            <div class="emergency-actions">
+              <a class="btn btn-emergency btn-lg" href="tel:112">
+                <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2.03z" stroke="currentColor" stroke-width="1.8"/></svg>
+                Call 112 (Emergency)
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="tel:181">
+                <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M20.8 15.3v2.7a1.8 1.8 0 01-1.96 1.8 17.8 17.8 0 01-7.77-2.76 17.5 17.5 0 01-5.39-5.39A17.8 17.8 0 012.92 3.86 1.8 1.8 0 014.71 2h2.7a1.8 1.8 0 011.8 1.55c.12.9.33 1.78.65 2.63a1.8 1.8 0 01-.4 1.9L8.32 9.22a14.4 14.4 0 006.14 6.14l1.14-1.14a1.8 1.8 0 011.9-.4c.85.32 1.73.53 2.63.65a1.8 1.8 0 011.55 1.83z" stroke="currentColor" stroke-width="1.8"/></svg>
+                Women's helpline 181
+              </a>
+            </div>
+            <p class="emergency-note">Tapping a call button opens your phone's dialer. You decide whether to place the call.</p>
+          </div>
+
+          <div class="alarm-card">
+            <div class="alarm-card-top">
+              <span class="alarm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <div>
+                <h3>Local safety alarm</h3>
+                <p>Plays a loud sound on <em>this device only</em>. It does not notify anyone. Use only when it is safe to do so.</p>
+              </div>
+            </div>
+            <button id="alarm" class="btn btn-alarm" type="button" aria-pressed="false">Start alarm</button>
+            <p class="alarm-status" id="alarm-status" role="status" aria-live="polite">Alarm off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="tools" aria-labelledby="tools-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Your safety tools</p>
+          <h2 id="tools-heading">Practical tools, ready when you are</h2>
+          <p class="section-lead">Share your location, find nearby help, save trusted contacts, and set a check-in reminder — all from one place.</p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="card tool-card" id="location">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 22s7-5.4 7-11.2A7 7 0 005 10.8C5 16.6 12 22 12 22z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <p class="card-label">Location sharing</p>
+            <h3>Share where you are</h3>
+            <p class="card-desc">Create a map link from your current location. You choose who receives it — nothing is sent automatically.</p>
+            <button id="locate" type="button" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Get current location
+            </button>
+            <p class="status-line" id="location-status" role="status" aria-live="polite">Location not requested.</p>
+            <div id="location-actions" class="location-actions" hidden>
+              <a id="map-link" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Open on map</a>
+              <button id="share-location" type="button" class="btn btn-secondary btn-sm">Share link</button>
+              <button id="copy-location" type="button" class="btn btn-secondary btn-sm">Copy link</button>
+              <button id="clear-location" type="button" class="btn btn-ghost btn-sm">Clear location</button>
+            </div>
+            <p class="card-note"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Location is a one-time snapshot, not live tracking.</p>
+          </article>
+
+          <article class="card tool-card" id="nearby">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M3 21h18M5 21V7l8-4 6 3v15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-6h4v6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <p class="card-label">Nearby help</p>
+            <h3>Find assistance near you</h3>
+            <p class="card-desc">Open a map search for nearby services. Results are provided by the map service — please verify details before travelling.</p>
+            <div class="resource-list">
+              <a class="resource-link" href="https://www.google.com/maps/search/police+stations+near+me/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-link-icon" aria-hidden="true">🚓</span>
+                <span class="resource-link-text"><strong>Police stations</strong><small>Find nearby police help</small></span>
+                <span class="resource-link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="resource-link" href="https://www.google.com/maps/search/hospitals+near+me/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-link-icon" aria-hidden="true">🏥</span>
+                <span class="resource-link-text"><strong>Hospitals</strong><small>Medical care near you</small></span>
+                <span class="resource-link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="resource-link" href="https://www.google.com/maps/search/women+help+center+near+me/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-link-icon" aria-hidden="true">🤝</span>
+                <span class="resource-link-text"><strong>Women help centers</strong><small>Support services nearby</small></span>
+                <span class="resource-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card tool-card" id="contacts">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <p class="card-label">Trusted contacts</p>
+            <h3>People you can reach quickly</h3>
+            <p class="card-desc">Save trusted people for fast calling or an SOS message draft. Calls and messages open your device apps — you stay in control.</p>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Name</span>
+                  <input id="contact-name" class="input" maxlength="60" required autocomplete="name" placeholder="e.g. Mom, Anjali">
+                </label>
+                <label class="field">
+                  <span class="field-label">Phone number</span>
+                  <input id="contact-phone" class="input" type="tel" maxlength="24" required autocomplete="tel" placeholder="+91 98765 43210">
+                </label>
+              </div>
+              <button class="btn btn-primary" type="submit">Add contact</button>
+            </form>
+            <label class="checkbox-row">
+              <input type="checkbox" id="remember">
+              <span>Remember contacts on this device <span class="muted">(avoid on shared devices)</span></span>
+            </label>
+            <p id="contact-status" class="status-line" role="status" aria-live="polite"></p>
+            <ul id="contact-list" class="contact-list" aria-label="Saved contacts" aria-live="polite"></ul>
+            <button id="clear-contacts" class="btn btn-ghost btn-sm" type="button">Clear all contacts</button>
+          </article>
+
+          <article class="card tool-card" id="journey">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <p class="card-label">Check-in reminder</p>
+            <h3>Set a journey check-in</h3>
+            <p class="card-desc">A simple local reminder to check in. Keep this page open — it cannot run in the background or send alerts automatically.</p>
+            <form id="journey-form" class="journey-form">
+              <label class="field">
+                <span class="field-label">Remind me in</span>
+                <select id="journey-minutes" class="input">
+                  <option value="5">5 minutes</option>
+                  <option value="15" selected>15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60">1 hour</option>
+                </select>
+              </label>
+              <button class="btn btn-primary" type="submit">Start reminder</button>
+            </form>
+            <div class="timer-display" aria-label="Time remaining">
+              <div class="timer" id="timer" role="timer" aria-live="off">—:—</div>
+              <p id="journey-status" role="status" aria-live="polite" class="status-line timer-status">No reminder set.</p>
+            </div>
+            <div class="journey-actions">
+              <button class="btn btn-secondary btn-sm" id="check-in" type="button" disabled>I've checked in</button>
+              <button class="btn btn-ghost btn-sm" id="cancel-journey" type="button" disabled>Cancel</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="assistant-layout">
+          <div class="assistant-intro">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>AI support</p>
+            <h2 id="assistant-heading">A calm guide when you need answers</h2>
+            <p class="section-lead">Ask about personal safety, legal rights, workplace harassment, or emergency planning. The assistant provides informational support — not emergency dispatch.</p>
+            <div class="assistant-info-cards">
+              <div class="info-pill">
+                <span class="info-pill-icon" aria-hidden="true">🔒</span>
+                <span><strong>Private connection</strong><small>Your API key stays on the server</small></span>
+              </div>
+              <div class="info-pill">
+                <span class="info-pill-icon" aria-hidden="true">⚠️</span>
+                <span><strong>Not an emergency service</strong><small>In danger, call <a href="tel:112">112</a> first</small></span>
+              </div>
+            </div>
+            <div class="suggested-questions" aria-label="Suggested questions">
+              <p class="suggested-label">Try asking:</p>
+              <button type="button" class="suggestion-chip" data-suggestion="What should I do if I feel unsafe while commuting?">Feeling unsafe while commuting</button>
+              <button type="button" class="suggestion-chip" data-suggestion="How can I share my location safely with a trusted person?">Share my location safely</button>
+              <button type="button" class="suggestion-chip" data-suggestion="What are my legal rights if I face workplace harassment in India?">Workplace harassment rights</button>
+              <button type="button" class="suggestion-chip" data-suggestion="How do I make a simple personal safety plan?">Make a safety plan</button>
+            </div>
+          </div>
+
+          <div class="assistant-panel card">
+            <div class="assistant-panel-header">
+              <div class="assistant-panel-title">
+                <span class="assistant-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6"/><path d="M9.25 12.25l1.8 1.8 3.7-4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong>EmpowerHer Assistant</strong>
+                  <span class="assistant-subtitle">Safety &amp; rights guidance</span>
+                </div>
+              </div>
+              <span class="assistant-badge">AI</span>
+            </div>
+
+            <div class="assistant-chat" id="assistantChat" aria-live="polite" aria-label="Assistant conversation" aria-relevant="additions">
+              <div class="chat-message chat-message-assistant">
+                <div class="chat-label">EmpowerHer Assistant</div>
+                <div class="chat-bubble">Hi — I’m here to help with safety planning, legal-rights questions, and supportive next steps. How can I support you right now?</div>
+              </div>
+            </div>
+
+            <p id="assistantStatus" class="status-line assistant-status" role="status" aria-live="polite"></p>
+
+            <form class="assistant-form" id="assistantForm">
+              <label class="sr-only" for="assistantInput">Your question</label>
+              <div class="assistant-input-wrap">
+                <textarea id="assistantInput" class="assistant-input" rows="3" maxlength="2000" placeholder="Ask a safety or rights question…" required></textarea>
+                <div class="assistant-input-footer">
+                  <span class="assistant-hint" id="assistantHint">Replies are informational only. For emergencies, call <a href="tel:112">112</a>.</span>
+                  <button type="submit" class="btn btn-primary assistant-send-btn" id="assistantSendBtn">
+                    <span>Send</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="resources" aria-labelledby="resources-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Verified starting points</p>
+          <h2 id="resources-heading">Support and resources</h2>
+          <p class="section-lead">Official resources and support services. Always verify details on the official site.</p>
+        </div>
+        <div class="resources-grid">
+          <a class="resource-card" href="https://112.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-card-icon" aria-hidden="true">📞</span>
+            <div class="resource-card-body">
+              <strong>112 India — Emergency Response</strong>
+              <span>Official national emergency number portal</span>
+            </div>
+            <span class="resource-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-card" href="https://www.mha.gov.in/en/women-safety-division" target="_blank" rel="noopener noreferrer">
+            <span class="resource-card-icon" aria-hidden="true">🛡️</span>
+            <div class="resource-card-body">
+              <strong>Women Safety Division (MHA)</strong>
+              <span>Ministry of Home Affairs initiatives &amp; information</span>
+            </div>
+            <span class="resource-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-card" href="https://www.wcd.gov.in/offerings/women--helpline--scheme" target="_blank" rel="noopener noreferrer">
+            <span class="resource-card-icon" aria-hidden="true">💜</span>
+            <div class="resource-card-body">
+              <strong>Women's Helpline Scheme (181)</strong>
+              <span>Ministry of Women and Child Development</span>
+            </div>
+            <span class="resource-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-card" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-card-icon" aria-hidden="true">💻</span>
+            <div class="resource-card-body">
+              <strong>Report Cybercrime</strong>
+              <span>National Cyber Crime Reporting Portal</span>
+            </div>
+            <span class="resource-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-card" href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-card-icon" aria-hidden="true">⚖️</span>
+            <div class="resource-card-body">
+              <strong>Free Legal Aid (NALSA)</strong>
+              <span>National Legal Services Authority</span>
+            </div>
+            <span class="resource-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-card" href="https://www.ncw.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="resource-card-icon" aria-hidden="true">🏛️</span>
+            <div class="resource-card-body">
+              <strong>National Commission for Women</strong>
+              <span>Complaint and support information</span>
+            </div>
+            <span class="resource-card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-heading">
+      <div class="wrap">
+        <div class="privacy-card">
+          <div class="privacy-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Your privacy</p>
+            <h2 id="privacy-heading">Built with care for your privacy</h2>
+            <p>This site does not require an account, ID, or password. Trusted contacts are stored only in this browser if you choose to save them. Your location is kept in memory only until you share or clear it. External map and support links have their own privacy policies.</p>
+            <p class="privacy-warning"><strong>Important:</strong> EmpowerHer is an independent safety-support prototype, not an emergency dispatch service. It does not monitor your safety or guarantee assistance. In immediate danger, call emergency services directly if it is safe to do so.</p>
+            <div class="privacy-footer">
+              <a class="privacy-feedback-link" href="https://github.com/tnesh833-eng/my-women-s-safety-app/issues" target="_blank" rel="noopener noreferrer">Provide technical feedback on GitHub</a>
+              <p class="small-note">Never post private reports, phone numbers, or identifying incident details in public issues.</p>
+              <div id="offline-status" class="small-note" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M9.25 12.25l1.8 1.8 3.7-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>EmpowerHer</strong>
+          <span>Safety tools prototype • Built for India</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:112">Call 112</a>
+        <a href="tel:181">Helpline 181</a>
+        <a href="#resources">Resources</a>
+        <a href="https://github.com/tnesh833-eng/my-women-s-safety-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Made with care. This is not an emergency dispatch service.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-quick-bar" aria-label="Quick emergency actions">
+    <a class="mobile-quick-btn mobile-quick-btn-emergency" href="tel:112">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2.03z" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Call 112</span>
+    </a>
+    <a class="mobile-quick-btn" href="#location">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 22s7-5.4 7-11.2A7 7 0 005 10.8C5 16.6 12 22 12 22z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Location</span>
+    </a>
+    <a class="mobile-quick-btn" href="#contacts">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Contacts</span>
+    </a>
+    <a class="mobile-quick-btn" href="#assistant">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Assistant</span>
+    </a>
+  </div>
+</body>
+</html>
